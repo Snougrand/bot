@@ -1,0 +1,87 @@
+# Minecraft Desktop Bot MVP configuration.
+# Intended for servers/worlds where automation is allowed.
+minecraft:
+  version: "Java 1.21.11"
+  resolution:
+    width: 1920
+    height: 1080
+  fullscreen: true
+
+hotbar:
+  sword: 1
+  compass: 2
+  shears: 3
+  pickaxe: 4
+  axe: 5
+  shovel: 6
+
+controls:
+  start_hotkey: "f6"
+  pause_hotkey: "f7"
+  stop_hotkey: "f8"
+  emergency_stop_hotkey: "f12"
+
+safety:
+  dry_run: true
+  focus_minecraft_before_actions: false
+  pause_if_unknown_screen: true
+  max_continuous_farm_minutes: 30
+
+farm:
+  enabled: true
+  tool_slot: 3
+  sell_after_blocks: 1800
+  block_break_ms: 450
+  movement_pattern: "snake"
+  row_blocks: 16
+  rows_per_layer: 16
+  forward_step_ms: 260
+  strafe_step_ms: 260
+  turn_degrees: 180
+  count_mode: "timed_visual_change"
+  visual_change_threshold: 12.0
+
+sponge:
+  enabled: true
+  priority: true
+  tool_slot: 3
+  # HSV range for bright yellow sponge-like blocks. Tune with screenshots if needed.
+  color_hsv_min: [20, 80, 80]
+  color_hsv_max: [45, 255, 255]
+  min_area_px: 350
+  scan_region:
+    left: 480
+    top: 180
+    width: 960
+    height: 620
+
+combat:
+  enabled: true
+  mob: "silverfish"
+  weapon_slot: 1
+  cps: 10
+  max_attack_seconds: 4.0
+  cooldown_seconds: 1.0
+  # Conservative region around the crosshair/lower center for small silverfish movement.
+  scan_region:
+    left: 620
+    top: 360
+    width: 680
+    height: 420
+  gray_saturation_max: 85
+  gray_value_min: 45
+  min_area_px: 120
+
+sell:
+  enabled: true
+  compass_slot: 2
+  threshold_blocks: 1800
+  open_delay_ms: 650
+  after_click_delay_ms: 500
+  close_menu_after: true
+  click_mode: "coordinate"
+  # Target is the money bag with the dollar sign, under the blue campfire in the compass menu.
+  # Coordinates match 1920x1080 fullscreen screenshot and may need calibration if GUI scale changes.
+  money_bag_click:
+    x: 960
+    y: 478
